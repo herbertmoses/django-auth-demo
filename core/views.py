@@ -1,4 +1,3 @@
-from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .models import User
 from django.contrib.auth.hashers import check_password, make_password
@@ -36,8 +35,6 @@ def dashboard(request):
 def logout_view(request):
     request.session.flush()   # clears session
     return redirect('login')
-
-from django.contrib.auth.hashers import make_password
 
 def register_view(request):
 
