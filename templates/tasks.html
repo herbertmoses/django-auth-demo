@@ -1,0 +1,13 @@
+<h2>Task List</h2>
+
+<form method="post" action="/add-task/">
+  {% csrf_token %}
+  <input type="text" name="title" placeholder="New Task">
+  <button type="submit">Add Task</button>
+</form>
+
+<ul>
+  {% for task in tasks %}
+    <li>{{ task.title }}</li>
+  {% endfor %}
+</ul>
