@@ -1,5 +1,5 @@
 from django.http import HttpResponse
-from .models import User
+from .models import User, Task
 from django.contrib.auth.hashers import check_password, make_password
 from django.shortcuts import render, redirect
 
@@ -55,3 +55,20 @@ def register_view(request):
         return redirect('login')
 
     return render(request, "register.html")
+
+def tasks(request):
+    username = request.session.get("username")
+
+    if not username:
+        return redirect("login")
+
+    task_list = Task.objects.all()
+    return render(request, "tasks.html", {"tasks": task_list})
+
+
+def add_task(request):
+    if request.method == "POST":
+        title = request.POST.get("title")
+        Task.objects.create(title=title)
+
+    return redirect("tasks")
